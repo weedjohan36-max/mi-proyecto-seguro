@@ -31,7 +31,11 @@
 - [x] Permitir exportar e importar respaldos JSON; rechazar archivos inválidos o incompatibles, y permitir restablecer los datos demo con confirmación.
 - [x] Mostrar el aviso: «Versión de prueba: los datos se guardan únicamente en este dispositivo. No sincroniza entre teléfonos ni se conecta a caja/POS. Exporta respaldos con frecuencia. No uses datos reales sensibles.»
 
+## Integración continua
+
+- [x] Preparar `.github/workflows/ci.yml` para pull requests y pushes a `main`; ejecuta `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm check`, `pnpm test` (incluye las pruebas de dominio) y `pnpm build`. La primera ejecución remota queda pendiente porque `origin` actualmente es el repositorio administrado por Manus, no un remoto de GitHub.
+
 ## Verificación
 - `pnpm lint` y `pnpm check` pasan.
-- `pnpm test`: 31 pruebas pasan y 1 prueba existente está omitida.
+- `pnpm test`: 33 pruebas pasan y 1 prueba existente está omitida.
 - La exportación Expo para Web y la respuesta de Metro se verificaron; Expo Go no se ha probado en un teléfono físico y la app no se ha publicado.
