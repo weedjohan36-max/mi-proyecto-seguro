@@ -42,7 +42,7 @@ Completar el cuestionario de clasificación en Play Console con respuestas verac
 
 Si alguna función o parte de la app requiere credenciales, ubicación, membresía u otra restricción, hay que proporcionar instrucciones y recursos válidos, reutilizables y accesibles desde cualquier región. Si no hay inicio de sesión, indicarlo con claridad y describir cualquier paso especial necesario para revisar la app. [3] [6]
 
-**Borrador de notas de revisión, confirmar contra el build:** «Tostador QR no requiere cuenta. Los datos de cocina se guardan en el dispositivo. Puede revisarse con los datos de demostración o creando registros de prueba. Abra Inventario para consultar ingredientes y niveles mínimos; Recetas para ver costos estimados; registre una venta con existencias suficientes y consulte Historial; registre una merma; en Etiquetas genere una etiqueta QR para imprimir o compartir. La app genera el QR para impresión/compartir y no escanea con la cámara. Respaldo e importación están en [indicar ruta exacta en la versión candidata].»
+**Borrador de notas de revisión, confirmar contra el build:** «Abra Inventario para consultar ingredientes y niveles mínimos; Recetas para ver costos estimados; registre una venta con existencias suficientes y consulte Historial; registre una merma; en Etiquetas genere una etiqueta QR para imprimir o compartir. La app genera QR para imprimir o compartir y no escanea con la cámara. Respaldo e importación están en [indicar ruta exacta en la versión candidata].» Confirmar que las rutas y el modo de acceso descritos coinciden con la compilación candidata.
 
 Si el release requiere autenticación o contiene una sección bloqueada, no usar este texto sin cambios: agregar credenciales de prueba y pasos completos dentro de Play Console, siguiendo las condiciones para revisores. No incluir datos reales sensibles.
 
@@ -56,26 +56,30 @@ La prueba obligatoria de **al menos 12 testers inscritos continuamente durante 1
 
 ## Ficha de tienda — borrador en español de México
 
-Textos propuestos, sujetos a aprobación del titular y revisión sobre la app candidata. Google establece un máximo de 30 caracteres para el título, 80 para la descripción breve y 4,000 para la descripción completa; la metadata debe describir la funcionalidad con veracidad y no incluir claims engañosos, ranking, precios/ofertas o relleno de palabras clave. [8] [9]
+Textos propuestos, sujetos a aprobación del titular y revisión sobre la app candidata. Google establece un máximo de 30 caracteres para el título, 80 para la descripción breve y 4,000 para la descripción completa. La ficha debe describir la funcionalidad con veracidad; el copy debe ser claro, conciso y sin repetición artificial de keywords. Google también recomienda no duplicar la descripción breve en la completa. [8] [9]
 
-- **Nombre de la app / título (11 de 30):** Tostador QR
+- **Nombre de la app / título (23 de 30):** Tostador QR: Inventario
 - **Idioma/locale:** Español (México) — `es-MX`
-- **Descripción breve (59 de 80):** Controla inventario, recetas, costos y mermas de tu cocina.
+- **Descripción breve (69 de 80):** Controla inventario, costos por receta, ventas y mermas de tu cocina.
 - **Descripción completa:**
 
-> Tostador QR te ayuda a llevar el control diario de los ingredientes y la operación de tu cocina desde el teléfono.
+> Tostador QR te ayuda a organizar los ingredientes y la operación diaria de tu cocina.
 >
-> Registra ingredientes con sus unidades, existencias, costos y niveles mínimos. Consulta alertas de stock bajo para saber qué necesitas reponer.
+> Registra cada ingrediente con su unidad, existencia, costo y nivel mínimo. Consulta alertas cuando el stock está bajo para saber qué conviene reponer.
 >
-> Crea recetas con sus ingredientes y cantidades. Revisa el costo teórico y el margen bruto estimado de cada platillo. Registra ventas y descuenta ingredientes solo cuando hay existencias suficientes.
+> Arma recetas con cantidades por ingrediente y consulta el costo teórico y el margen bruto estimado de cada platillo. Al registrar una venta, Tostador QR valida que haya existencias suficientes antes de descontar ingredientes.
 >
-> Registra mermas y su motivo. Guarda cotizaciones de proveedores manualmente y compara precios por ingrediente.
+> Anota mermas con su motivo, consulta el historial de movimientos y registra manualmente cotizaciones de proveedores para comparar precios por ingrediente.
 >
-> Consulta el resumen diario y el historial de movimientos. Genera etiquetas imprimibles con códigos QR que contienen el identificador interno de cada ingrediente. Puedes imprimir o compartir la etiqueta; Tostador QR no escanea códigos con la cámara.
+> Genera etiquetas imprimibles con códigos QR que contienen el ID interno de cada ingrediente. Puedes imprimir o compartir la etiqueta; la app no escanea códigos QR con la cámara.
 >
-> Los registros de cocina del MVP se guardan en este dispositivo: no se sincronizan entre teléfonos ni se conectan a una caja o sistema POS. Puedes exportar e importar respaldos JSON y restaurar los datos de demostración. Exporta respaldos con frecuencia y no uses datos reales sensibles.
+> Los registros de cocina se guardan en el dispositivo. No se sincronizan entre teléfonos ni se conectan a un sistema de caja o punto de venta. Puedes exportar e importar manualmente respaldos JSON.
+
+> **Validación antes de publicar:** confirmar estas afirmaciones sobre los registros de cocina y los respaldos en el binario candidato. Este texto no afirma que la app no recopile ningún dato; no sustituye la auditoría ni la declaración de privacidad.
 
 - **Categoría sugerida:** Negocios / Business (confirmar la opción disponible y que represente el propósito principal).
+- **Etiquetas de Play Console:** elegir, si están disponibles, hasta cinco etiquetas del catálogo que describan realmente la gestión de inventario y la operación de cocina. No son palabras clave de texto libre; confirmar los rótulos exactos en Play Console. [12]
+- **Enfoque de keywords:** Google Play no ofrece un campo de palabras clave de texto libre en la ficha estándar. Por eso se integran términos de forma natural en el título y las descripciones, y las etiquetas se eligen del catálogo de Play Console. No se consultaron volúmenes de búsqueda ni métricas ASO; los términos propuestos —inventario, cocina, ingredientes, costos por receta, ventas, mermas, cotizaciones y etiquetas QR— reflejan las funciones observadas, no una lista para repetir. Google permite probar variantes de textos localizados mediante experimentos de ficha después de publicar. [8] [9] [12] [13]
 - **Nombre de desarrollador visible:** **[NOMBRE DEL TITULAR — pendiente]**.
 - **Correo de soporte:** **[CORREO PÚBLICO — pendiente]**.
 - **Sitio web/URL de soporte:** **[URL HTTPS DE SOPORTE — pendiente]**.
@@ -117,3 +121,5 @@ Preparar recursos tomados de la app candidata y coherentes con la identidad real
 [9]: https://support.google.com/googleplay/android-developer/answer/13393723?hl=en "Best practices for your store listing"
 [10]: https://developer.android.com/distribute/google-play/resources/icon-design-specifications "Google Play icon design specifications"
 [11]: https://support.google.com/googleplay/android-developer/answer/9866151?hl=en "Add preview assets to showcase your app"
+[12]: https://support.google.com/googleplay/android-developer/answer/9859673?hl=es "Elegir la categoría y las etiquetas de una aplicación o un juego"
+[13]: https://support.google.com/googleplay/android-developer/answer/12053285?hl=es "Realizar pruebas A/B en tu ficha de Play Store"

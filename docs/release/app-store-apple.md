@@ -4,7 +4,7 @@
 
 ## Obligatorio para completar antes del envío
 
-- **Metadatos completos, exactos y consistentes con el binario.** Apple exige que la ficha, las capturas y los datos de privacidad representen la experiencia real. El nombre admite 2–30 caracteres; el subtítulo, hasta 30. La descripción tiene un límite de 4,000 caracteres, las palabras clave 100 bytes y la URL de soporte es obligatoria. Apple especifica que esa URL debe llevar a información de contacto real. El campo de copyright también es obligatorio. [1] [2] [3]
+- **Metadatos completos, exactos y consistentes con el binario.** Apple exige que la ficha, las capturas y los datos de privacidad representen la experiencia real. El nombre admite hasta 30 caracteres; el subtítulo, hasta 30; la descripción, hasta 4,000; y el campo de palabras clave, 100 caracteres en total. La URL de soporte es obligatoria y debe llevar a información de contacto real. El campo de copyright también es obligatorio. [1] [2] [3] [5]
 - **Política de privacidad pública y accesible.** Para iOS se necesita una URL de política en App Store Connect y un enlace a esa política dentro de la app, en un lugar fácilmente accesible. La política debe explicar qué datos se recopilan (si los hay), cómo se obtienen y usan, los terceros con quienes se comparten, las reglas de conservación/eliminación y cómo retirar consentimiento o solicitar eliminación, cuando corresponda. La URL de opciones de privacidad es opcional. [1] [6]
 - **Declaración App Privacy (etiqueta de privacidad).** Es necesaria para enviar una app nueva o una actualización. Debe describir las prácticas propias y las de los SDK y otros socios externos integrados. Apple define «recopilar» como transmitir datos fuera del dispositivo y mantenerlos accesibles más allá de lo necesario para atender la solicitud en tiempo real; la declaración debe basarse en la auditoría y no en una suposición sobre el almacenamiento principal. [6] [7]
 - **Clasificación por edad.** La edad es un campo requerido y se determina contestando el cuestionario de App Store Connect; no se debe asignar una clasificación a partir de este borrador. Desde el 16 de noviembre de 2026, el cuestionario incluye descriptores de ubicación compartida y citas/relaciones; todas las apps deben completar esas declaraciones antes del 12 de enero de 2027. La app no puede publicarse sin clasificación. [8] [9] [10]
@@ -26,8 +26,8 @@
 
 Completar los campos entre corchetes con el titular. No son valores listos para copiar a producción.
 
-- **Nombre de la app:** `Tostador QR` (11/30 caracteres; confirmar disponibilidad y derechos del nombre).
-- **Subtítulo:** `Inventario para cocina` (22/30 caracteres; propuesta).
+- **Nombre de la app:** `Tostador QR: Inventario` (23/30 caracteres; propuesta, confirmar disponibilidad y derechos del nombre).
+- **Subtítulo:** `Recetas, costos y mermas` (24/30 caracteres; propuesta).
 - **Idioma principal/localización:** Español (México) — confirmar que será la localización principal y que toda la metadata y capturas coinciden.
 - **Vendedor/desarrollador visible:** `[NOMBRE LEGAL DE LA PERSONA O ENTIDAD TITULAR EN APPLE DEVELOPER]`.
 - **SKU interno:** `[SKU ÚNICO DEFINIDO POR EL TITULAR; NO VISIBLE A CLIENTES]`.
@@ -52,29 +52,31 @@ Completar los campos entre corchetes con el titular. No son valores listos para 
 
 Textos promocionales propuestos. Validar contra el build final y reemplazar o retirar cualquier afirmación que ya no sea cierta.
 
-**Nombre (11/30):** Tostador QR
+**Nombre (23/30):** Tostador QR: Inventario
 
-**Subtítulo (22/30):** Inventario para cocina
+**Subtítulo (24/30):** Recetas, costos y mermas
 
-**Texto promocional (109/170; opcional):** Registra ingredientes, recetas y ventas desde tu dispositivo. Imprime etiquetas QR y conserva respaldos JSON.
+**Texto promocional (119/170; opcional):** Controla existencias, costos por receta y mermas. Registra ventas y prepara etiquetas QR imprimibles desde Tostador QR.
 
 **Descripción (borrador, límite Apple: 4,000 caracteres):**
 
-Organiza el inventario y los movimientos de tu cocina desde un solo lugar. Registra ingredientes, calcula costos de recetas y consulta ventas y mermas.
+Organiza el inventario y la operación diaria de tu cocina con Tostador QR. Registra ingredientes, consulta existencias y costos, y conoce el costo teórico y el margen bruto estimado de cada receta.
 
-• Lleva existencias por ingrediente, unidad y costo, con alertas de stock mínimo.
-• Crea recetas, consulta su costo teórico y estima el margen bruto.
-• Registra ventas por platillo; la app valida que haya existencias suficientes antes de descontar ingredientes.
-• Anota mermas con su motivo y revisa entradas, ajustes, ventas y otros movimientos en el historial.
-• Registra cotizaciones de proveedores manualmente y compara precios por ingrediente.
-• Genera etiquetas imprimibles cuyo código QR contiene el identificador interno del ingrediente.
-• Exporta e importa respaldos JSON y restablece los datos de demostración.
+• Lleva existencias por ingrediente, unidad y costo; define mínimos y consulta alertas de stock bajo.
+• Crea recetas y revisa su costo teórico y margen bruto estimado.
+• Registra ventas por platillo; antes de descontar ingredientes, la app valida que haya existencias suficientes.
+• Anota mermas con su motivo y consulta entradas, ajustes, ventas y otros movimientos en el historial.
+• Guarda manualmente cotizaciones de proveedores y compara precios por ingrediente.
+• Genera etiquetas imprimibles con códigos QR que contienen el ID interno del ingrediente. La app no escanea códigos con la cámara.
+• Exporta e importa respaldos JSON de forma manual.
 
-El alcance actual no incluye escaneo de códigos QR con la cámara, sincronización entre teléfonos ni conexión a caja o punto de venta.
+En esta versión, los registros de cocina se guardan en el dispositivo. No se sincronizan entre teléfonos ni se conectan a una caja o sistema de punto de venta.
 
-**Revisión obligatoria antes de publicar:** la lista de criterios del MVP describe los datos de cocina como guardados localmente y los respaldos como acciones iniciadas por el usuario. Confirmar esos detalles en el binario final, así como cualquier llamada de red o servicio/SDK, antes de usar la primera oración y la mención de respaldos. Esta descripción no declara ni implica que la app no recopile datos, ni sustituye la política o la etiqueta de privacidad.
+**Revisión obligatoria antes de publicar:** los criterios del MVP describen los datos de cocina como guardados localmente y los respaldos como acciones manuales iniciadas por la persona usuaria. Confirmar ambos puntos en el binario final y revisar las llamadas de red y los servicios/SDK incluidos antes de conservar las afirmaciones sobre almacenamiento y respaldos. Esta descripción no afirma que la app no recopile datos ni sustituye la política o la etiqueta de privacidad.
 
-**Palabras clave (67 bytes de 100; borrador):** `inventario,cocina,recetas,mermas,proveedores,etiquetas,ventas,stock`
+**Palabras clave (97/100 caracteres; propuesta):** `cocina,stock,ingredientes,ventas,proveedor,etiquetas,desperdicio,cotizaciones,existencias,insumos`
+
+La selección prioriza términos directamente relacionados con las funciones y el vocabulario de cocina; no se consultaron volúmenes de búsqueda ni métricas de dificultad en herramientas ASO. Se evita repetir términos incluidos en el nombre y el subtítulo. [5]
 
 **Novedades de esta versión:** `[REDACTAR CON CAMBIOS REALES DE LA VERSIÓN. NO INVENTAR; CONFIRMAR SI APP STORE CONNECT LO SOLICITA PARA EL PRIMER ENVÍO.]`
 
