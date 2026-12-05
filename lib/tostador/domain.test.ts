@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSale, createWaste, dailySummary, isAppDatabase, recipeCost, unitCost } from "./domain";
+import { createSale, createWaste, dailySummary, isAppDatabase, moveStock, recipeCost, unitCost } from "./domain";
 import { createSeedDatabase } from "./seed";
 
 const fixedDate = new Date(2026, 11, 5, 12, 30);
@@ -31,6 +31,37 @@ describe("reglas de Tostador QR", () => {
     expect(next.sales[0]).toMatchObject({ total: 360, cost: 77.5, count: 2 });
     expect(next.movements).toHaveLength(3);
     expect(database.ingredients[0].qty).toBe(5000);
+  });
+
+  it("rechaza una entrada para un ID desconocido sin alterar el inventario", () => {
+    const database = createSeedDatabase();
+    const tomato = database.ingredients.find((item) => item.id === "ING-TOM-001")!;
+    const originalQty = tomato.qty;
+    const originalMovementCount = database.movements.length;
+
+    expect(() => moveStock(database, "ING-UNKNOWN-999", "entrada", 100, fixedDate)).toThrow(/Ingresa una cantidad válida/);
+    expect(tomato.qty).toBe(originalQty);
+    expect(database.movements).toHaveLength(originalMovementCount);
+  });
+
+  it("rechaza cantidades inválidas en entradas sin alterar el inventario", () => {
+    const invalidCases = [
+      { quantity: -1, error: /Ingresa una cantidad válida/ },
+      { quantity: Number.NaN, error: /Ingresa una cantidad válida/ },
+      { quantity: Number.POSITIVE_INFINITY, error: /Ingresa una cantidad válida/ },
+      { quantity: 0, error: /mayor que cero/ },
+    ];
+
+    for (const { quantity, error } of invalidCases) {
+      const database = createSeedDatabase();
+      const tomato = database.ingredients.find((item) => item.id === "ING-TOM-001")!;
+      const originalQty = tomato.qty;
+      const originalMovementCount = database.movements.length;
+
+      expect(() => moveStock(database, tomato.id, "entrada", quantity, fixedDate)).toThrow(error);
+      expect(tomato.qty).toBe(originalQty);
+      expect(database.movements).toHaveLength(originalMovementCount);
+    }
   });
 
   it("rechaza una merma superior al stock y registra el costo de una merma válida", () => {
